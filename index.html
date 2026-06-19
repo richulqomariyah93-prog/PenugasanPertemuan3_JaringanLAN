@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alat Peraga Interaktif Jaringan LAN - Kelas 10 SMA</title>
+  <!-- Tailwind CSS untuk Styling Premium -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons untuk Ikon yang Indah -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Kustomisasi scrollbar agar rapi */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-900 flex items-center justify-center p-4 md:p-8 font-sans">
+
+  <!-- 16:9 Aspect Ratio Container -->
+  <div class="w-full max-w-7xl aspect-video bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-700">
+    
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-blue-800 to-indigo-900 text-white px-6 py-4 flex justify-between items-center shadow-md z-10 shrink-0">
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-wide">Materi Interaktif: "Jaringan LAN" Kelas 10 SMA</h1>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="bg-blue-600 px-2 py-0.5 rounded text-xs font-semibold">Fase E</span>
+          <span class="text-sm text-blue-200">Informatika</span>
+        </div>
+      </div>
+      <div class="text-right">
+        <p class="text-xs text-blue-200 uppercase tracking-wider">Penyusun</p>
+        <p class="font-semibold text-sm md:text-base">Richul Qomariyah, M.Pd</p>
+        <p class="text-xs text-blue-200">SMA Progresif Bumi Shalawat</p>
+      </div>
+    </header>
+
+    <!-- Main Content Split Screen -->
+    <div class="flex flex-1 overflow-hidden bg-slate-50">
+      
+      <!-- LEFT PANEL: Interactive Content (50%) -->
+      <div class="w-1/2 flex flex-col border-r border-slate-200 shadow-[2px_0_10px_rgba(0,0,0,0.05)] z-10">
+        
+        <!-- Tabs Navigation -->
+        <div class="flex border-b border-slate-200 bg-white shrink-0">
+          <button 
+            id="tab-tujuan-btn"
+            onclick="switchTab('tujuan')"
+            class="flex-1 py-3 px-2 flex flex-col items-center gap-1 transition-colors text-blue-700 border-b-2 border-blue-700 bg-blue-50/50"
+          >
+            <i data-lucide="target" class="w-5 h-5"></i>
+            <span class="text-xs font-semibold">Tujuan Pembelajaran</span>
+          </button>
+          <button 
+            id="tab-materi-btn"
+            onclick="switchTab('materi')"
+            class="flex-1 py-3 px-2 flex flex-col items-center gap-1 transition-colors text-slate-500 hover:text-blue-600 hover:bg-slate-50"
+          >
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+            <span class="text-xs font-semibold">Uraian Materi</span>
+          </button>
+          <button 
+            id="tab-evaluasi-btn"
+            onclick="switchTab('evaluasi')"
+            class="flex-1 py-3 px-2 flex flex-col items-center gap-1 transition-colors text-slate-500 hover:text-blue-600 hover:bg-slate-50"
+          >
+            <i data-lucide="pen-tool" class="w-5 h-5"></i>
+            <span class="text-xs font-semibold">Evaluasi</span>
+          </button>
+        </div>
+
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto p-6 scroll-smooth custom-scrollbar">
+          
+          <!-- CONTENT: Tujuan Pembelajaran -->
+          <div id="content-tujuan" class="space-y-4">
+            <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i data-lucide="target" class="text-blue-600"></i> Tujuan Pembelajaran
+            </h2>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+              <p class="text-slate-600 mb-4">Setelah mempelajari modul interaktif ini, peserta didik pada Fase E diharapkan mampu:</p>
+              <ul class="space-y-3">
+                <li class="flex gap-3 items-start">
+                  <i data-lucide="check-circle" class="text-green-500 shrink-0 w-5 h-5 mt-0.5"></i>
+                  <span class="text-slate-700 leading-relaxed">Memahami konsep dasar Jaringan Lokal (Local Area Network/LAN) beserta fungsinya.</span>
+                </li>
+                <li class="flex gap-3 items-start">
+                  <i data-lucide="check-circle" class="text-green-500 shrink-0 w-5 h-5 mt-0.5"></i>
+                  <span class="text-slate-700 leading-relaxed">Mengidentifikasi berbagai perangkat keras jaringan LAN (Switch, Router, Kabel UTP, dll).</span>
+                </li>
+                <li class="flex gap-3 items-start">
+                  <i data-lucide="check-circle" class="text-green-500 shrink-0 w-5 h-5 mt-0.5"></i>
+                  <span class="text-slate-700 leading-relaxed">Menganalisis proses pengiriman data dan peran topologi dalam jaringan LAN.</span>
+                </li>
+                <li class="flex gap-3 items-start">
+                  <i data-lucide="check-circle" class="text-green-500 shrink-0 w-5 h-5 mt-0.5"></i>
+                  <span class="text-slate-700 leading-relaxed">Memahami simulasi visual aliran pesan antar komputer melalui media interaktif 3D/AR.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CONTENT: Uraian Materi -->
+          <div id="content-materi" class="hidden space-y-4">
+            <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i data-lucide="book-open" class="text-blue-600"></i> Uraian Materi LAN
+            </h2>
+            <div class="space-y-4">
+              <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h3 class="font-bold text-blue-800 mb-2">1. Apa itu Jaringan LAN?</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  <strong>Local Area Network (LAN)</strong> adalah suatu jaringan komputer yang cakupan wilayahnya relatif kecil, seperti area ruangan, sekolah, gedung, atau rumah. LAN memungkinkan perangkat-perangkat untuk berbagi data, internet, dan perangkat keras seperti printer.
+                </p>
+              </div>
+              
+              <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h3 class="font-bold text-blue-800 mb-2">2. Komponen Perangkat Keras Utama</h3>
+                <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                  <li><strong>Switch/Hub:</strong> Terminal pusat pembagi koneksi ke berbagai komputer.</li>
+                  <li><strong>NIC (Network Interface Card):</strong> Kartu jaringan di komputer yang memiliki MAC Address.</li>
+                  <li><strong>Kabel UTP (Unshielded Twisted Pair):</strong> Media transmisi paling umum di LAN menggunakan konektor RJ-45.</li>
+                  <li><strong>Router:</strong> Perangkat untuk menghubungkan LAN ke jaringan lain (seperti Internet).</li>
+                </ul>
+              </div>
+
+              <div class="bg-blue-50 p-5 rounded-xl border border-blue-100 shadow-sm">
+                <h3 class="font-bold text-blue-800 mb-2">💡 Cara Kerja (Lihat Simulasi AR di Kanan)</h3>
+                <p class="text-slate-700 text-sm leading-relaxed">
+                  Saat Komputer A mengirim pesan ke Komputer B, data dipecah menjadi "paket data". Paket tersebut berisi alamat tujuan (IP/MAC Address). Switch bertugas membaca alamat tujuan tersebut dan mengarahkan paket langsung ke kabel yang terhubung ke Komputer B.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTENT: Evaluasi -->
+          <div id="content-evaluasi" class="hidden space-y-4">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <i data-lucide="pen-tool" class="text-blue-600"></i> Evaluasi Pilihan Ganda
+              </h2>
+              <span id="score-badge" class="hidden bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-bold text-sm">
+                Nilai Anda: 0/100
+              </span>
+            </div>
+            
+            <!-- Tempat Soal Kuis di-render oleh JS -->
+            <div id="quiz-container" class="space-y-6"></div>
+
+            <div class="pt-4 pb-8 flex justify-center gap-4">
+              <button 
+                id="submit-quiz-btn"
+                onclick="submitQuiz()"
+                disabled
+                class="bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white px-8 py-3 rounded-lg font-bold shadow-md transition-all flex items-center gap-2"
+              >
+                <i data-lucide="check-circle" class="w-5 h-5"></i> Kumpulkan Jawaban
+              </button>
+              <button 
+                id="reset-quiz-btn"
+                onclick="resetQuiz()"
+                class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 px-8 py-3 rounded-lg font-bold shadow-sm transition-all flex items-center gap-2"
+              >
+                <i data-lucide="refresh-ccw" class="w-5 h-5"></i> Ulangi Evaluasi
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Assemblr Edu 3D/AR Iframe (50%) -->
+      <div class="w-1/2 h-full bg-slate-950 relative flex flex-col justify-between">
+        <!-- Overlay Indicator -->
+        <div class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur text-white/95 px-3 py-1.5 rounded-lg text-xs font-semibold pointer-events-none z-10 flex items-center gap-2 border border-white/10 shadow-lg">
+          <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+          Simulasi AR: Pengiriman Pesan 3D
+        </div>
+
+        <!-- Iframe Container with Absolute Position to prevent 0px height collapse -->
+        <div class="flex-1 w-full relative min-h-[300px]">
+          <iframe 
+            src="https://viewer.assemblrworld.com/Embed/-plZyjJTZ9n5Jrvcxbug"
+            class="absolute inset-0 w-full h-full border-0 rounded-r-2xl"
+            allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+            allowfullscreen="true"
+            title="Simulasi LAN 3D Assemblr Edu"
+          ></iframe>
+        </div>
+
+        <!-- Helper Footer for Sandboxed Environment -->
+        <div class="bg-slate-900 border-t border-slate-800 px-4 py-3 flex items-center justify-between shrink-0 z-10">
+          <span class="text-[11px] text-slate-400 max-w-[60%]">
+            Materi Jaringan LAN 3D/AR. Jika simulasi di atas tidak muncul karena proteksi browser:
+          </span>
+          <a 
+            href="https://viewer.assemblrworld.com/Embed/-plZyjJTZ9n5Jrvcxbug" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="bg-blue-600 hover:bg-blue-700 text-white text-xs px-3 py-1.5 rounded-md font-medium flex items-center gap-1.5 transition-colors shadow-sm"
+          >
+            Buka di Tab Baru <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Client-side Logic (Vanilla JS) -->
+  <script>
+    // Inisialisasi Ikon Lucide pertama kali
+    lucide.createIcons();
+
+    // Data Kuis
+    const quizData = [
+      {
+        id: 1,
+        question: "Apa kepanjangan dari LAN?",
+        options: [
+          "Local Area Network",
+          "Logical Area Network",
+          "Location Area Network",
+          "Local Access Network",
+          "Logical Access Network"
+        ],
+        correct: 0
+      },
+      {
+        id: 2,
+        question: "Perangkat jaringan sentral yang berfungsi menghubungkan beberapa komputer dalam satu LAN dan meneruskan data berdasarkan MAC Address adalah...",
+        options: [
+          "Hub",
+          "Switch",
+          "Router",
+          "Repeater",
+          "Modem"
+        ],
+        correct: 1
+      },
+      {
+        id: 3,
+        question: "Alamat fisik yang bersifat unik pada setiap Network Interface Card (NIC) disebut dengan...",
+        options: [
+          "IP Address",
+          "Broadcast Address",
+          "Network Address",
+          "MAC Address",
+          "Host Address"
+        ],
+        correct: 3
+      },
+      {
+        id: 4,
+        question: "Jenis konektor yang umum digunakan untuk menghubungkan kabel UTP pada jaringan komputer lokal adalah...",
+        options: [
+          "RJ-11",
+          "RJ-45",
+          "BNC",
+          "Fiber Optic",
+          "USB"
+        ],
+        correct: 1
+      },
+      {
+        id: 5,
+        question: "Topologi jaringan di mana setiap node (komputer) terhubung ke satu kabel transmisi utama secara seri adalah topologi...",
+        options: [
+          "Star",
+          "Ring",
+          "Bus",
+          "Mesh",
+          "Tree"
+        ],
+        correct: 2
+      },
+      {
+        id: 6,
+        question: "Perintah pada Command Prompt (CMD) yang digunakan untuk menguji konektivitas jaringan antar komputer adalah...",
+        options: [
+          "ipconfig",
+          "tracert",
+          "ping",
+          "netstat",
+          "nslookup"
+        ],
+        correct: 2
+      },
+      {
+        id: 7,
+        question: "Berapa jarak maksimum teoretis yang direkomendasikan untuk tarikan satu kabel UTP tanpa menggunakan repeater?",
+        options: [
+          "50 meter",
+          "100 meter",
+          "200 meter",
+          "500 meter",
+          "1 kilometer"
+        ],
+        correct: 1
+      },
+      {
+        id: 8,
+        question: "Protokol standar yang paling luas digunakan untuk komunikasi data dalam jaringan LAN maupun Internet adalah...",
+        options: [
+          "IPX/SPX",
+          "NetBEUI",
+          "AppleTalk",
+          "TCP/IP",
+          "FTP"
+        ],
+        correct: 3
+      },
+      {
+        id: 9,
+        question: "Jika sebuah komputer dalam LAN memiliki IP Address 192.168.1.10 dengan Subnet Mask 255.255.255.0, maka Network Address-nya adalah...",
+        options: [
+          "192.168.1.1",
+          "192.168.1.10",
+          "192.168.1.0",
+          "192.168.1.255",
+          "192.168.0.0"
+        ],
+        correct: 2
+      },
+      {
+        id: 10,
+        question: "Media transmisi pada jaringan yang menggunakan serat kaca dan cahaya untuk mengirimkan data dengan kecepatan sangat tinggi adalah...",
+        options: [
+          "Kabel Coaxial",
+          "Kabel UTP",
+          "Kabel STP",
+          "Fiber Optik",
+          "Gelombang Radio"
+        ],
+        correct: 3
+      }
+    ];
+
+    // State kuis
+    let userAnswers = {};
+    let isSubmitted = false;
+
+    // Fungsi ganti tab
+    function switchTab(tabName) {
+      const tabs = ['tujuan', 'materi', 'evaluasi'];
+      tabs.forEach(t => {
+        const contentEl = document.getElementById(`content-${t}`);
+        const btnEl = document.getElementById(`tab-${t}-btn`);
+        
+        if (t === tabName) {
+          contentEl.classList.remove('hidden');
+          btnEl.className = "flex-1 py-3 px-2 flex flex-col items-center gap-1 transition-colors text-blue-700 border-b-2 border-blue-700 bg-blue-50/50";
+        } else {
+          contentEl.classList.add('hidden');
+          btnEl.className = "flex-1 py-3 px-2 flex flex-col items-center gap-1 transition-colors text-slate-500 hover:text-blue-600 hover:bg-slate-50";
+        }
+      });
+    }
+
+    // Render kuis pertama kali
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      quizData.forEach((q, qIdx) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.id = `question-block-${q.id}`;
+        questionDiv.className = "bg-white p-5 rounded-xl border border-slate-200 shadow-sm";
+        
+        const questionText = document.createElement('p');
+        questionText.className = "font-semibold text-slate-800 mb-3 text-sm leading-relaxed";
+        questionText.innerHTML = `<span class="text-blue-600">${qIdx + 1}.</span> ${q.question}`;
+        questionDiv.appendChild(questionText);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = "space-y-2";
+
+        q.options.forEach((opt, optIdx) => {
+          const optButton = document.createElement('div');
+          optButton.id = `opt-${q.id}-${optIdx}`;
+          optButton.className = "p-3 rounded-lg border text-sm transition-all border-slate-200 hover:border-blue-300 hover:bg-blue-50 text-slate-600 cursor-pointer";
+          
+          // Prefix A, B, C, D, E
+          const prefix = String.fromCharCode(65 + optIdx);
+          optButton.innerHTML = `<span class="font-bold mr-2 uppercase">${prefix}.</span> ${opt}`;
+          
+          // Event Klik
+          optButton.onclick = () => selectOption(q.id, optIdx);
+          
+          optionsDiv.appendChild(optButton);
+        });
+
+        questionDiv.appendChild(optionsDiv);
+        container.appendChild(questionDiv);
+      });
+    }
+
+    // Aksi memilih opsi jawaban
+    function selectOption(questionId, optionIdx) {
+      if (isSubmitted) return; // Kunci jawaban jika sudah dikumpulkan
+
+      userAnswers[questionId] = optionIdx;
+      
+      // Update styling tombol opsi yang dipilih pada soal tersebut
+      const totalOptions = 5;
+      for (let i = 0; i < totalOptions; i++) {
+        const optBtn = document.getElementById(`opt-${questionId}-${i}`);
+        if (i === optionIdx) {
+          optBtn.className = "p-3 rounded-lg border text-sm transition-all border-blue-500 bg-blue-50 text-blue-700 font-medium cursor-pointer";
+        } else {
+          optBtn.className = "p-3 rounded-lg border text-sm transition-all border-slate-200 hover:border-blue-300 hover:bg-blue-50 text-slate-600 cursor-pointer";
+        }
+      }
+
+      // Validasi apakah tombol submit boleh aktif (jika seluruh soal sudah dijawab)
+      const submitBtn = document.getElementById('submit-quiz-btn');
+      if (Object.keys(userAnswers).length === quizData.length) {
+        submitBtn.removeAttribute('disabled');
+      }
+    }
+
+    // Aksi submit kuis
+    function submitQuiz() {
+      isSubmitted = true;
+      let score = 0;
+
+      quizData.forEach(q => {
+        const selectedOptIdx = userAnswers[q.id];
+        const correctOptIdx = q.correct;
+        const blockEl = document.getElementById(`question-block-${q.id}`);
+
+        // Update border blok soal
+        if (selectedOptIdx === correctOptIdx) {
+          score += 10;
+          blockEl.className = "bg-white p-5 rounded-xl border border-green-300 bg-green-50/20 shadow-sm";
+        } else {
+          blockEl.className = "bg-white p-5 rounded-xl border border-red-300 bg-red-50/20 shadow-sm";
+        }
+
+        // Update styling semua opsi pilihan untuk memberikan feedback warna hijau & merah
+        q.options.forEach((opt, optIdx) => {
+          const optBtn = document.getElementById(`opt-${q.id}-${optIdx}`);
+          optBtn.onclick = null; // Nonaktifkan klik
+          optBtn.style.cursor = 'default';
+
+          if (optIdx === correctOptIdx) {
+            // Jawaban benar diwarnai hijau
+            optBtn.className = "p-3 rounded-lg border text-sm transition-all border-green-500 bg-green-100 text-green-800 font-medium";
+          } else if (optIdx === selectedOptIdx) {
+            // Jawaban siswa yang salah diwarnai merah
+            optBtn.className = "p-3 rounded-lg border text-sm transition-all border-red-500 bg-red-100 text-red-800 font-medium";
+          } else {
+            optBtn.className = "p-3 rounded-lg border text-sm transition-all border-slate-200 text-slate-400";
+          }
+        });
+      });
+
+      // Tampilkan Nilai
+      const scoreBadge = document.getElementById('score-badge');
+      scoreBadge.innerText = `Nilai Anda: ${score}/100`;
+      scoreBadge.classList.remove('hidden');
+
+      // Sembunyikan tombol submit, tampilkan reset
+      document.getElementById('submit-quiz-btn').classList.add('hidden');
+      document.getElementById('reset-quiz-btn').classList.remove('hidden');
+    }
+
+    // Reset Kuis ke semula
+    function resetQuiz() {
+      userAnswers = {};
+      isSubmitted = false;
+
+      // Reset Badge
+      const scoreBadge = document.getElementById('score-badge');
+      scoreBadge.classList.add('hidden');
+
+      // Reset Buttons
+      document.getElementById('submit-quiz-btn').classList.remove('hidden');
+      document.getElementById('submit-quiz-btn').setAttribute('disabled', 'true');
+      document.getElementById('reset-quiz-btn').classList.add('hidden');
+
+      // Render ulang struktur kuis
+      renderQuiz();
+    }
+
+    // Jalankan render kuis pertama kali saat loading web selesai
+    window.onload = function() {
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>
